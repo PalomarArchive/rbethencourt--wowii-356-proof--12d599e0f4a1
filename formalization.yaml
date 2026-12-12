@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Written on the Wall II, Conjecture 356"
+  description: >-
+    A complete, elementary Lean 4 proof of Conjecture 356 from Ermelinda
+    DeLaViña's Written on the Wall II (Graffiti.pc): for every finite tree T on
+    n > 2 vertices, |C| * dist_avg(L) <= gamma_t(T), where C = T.center is the
+    center of T, L = {v | deg_T(v) = 1} is the set of leaves, P = {v | dist(v, L) > 0}
+    is the set of non-leaf vertices, dist_avg(L) is the mean of dist(v, L) over
+    v in P, and gamma_t(T) is the total domination number of T. In fact, we prove
+    the strictly stronger universal tree inequality 2 * dist_avg(L) <= floor(diam(T)/2) + 1 <= gamma_t(T)
+    together with Jordan's bound |C| <= 2, using: (i) double counting along a
+    diametral path to obtain diam(T) + 1 <= 2 * gamma_t(T); (ii) unified rooting
+    at the midpoint(s) {m0, m1} of a diametral path; (iii) well-founded downward
+    leaf-distance f(v) with unique-parent injectivity giving antitone level counts;
+    and (iv) Chebyshev pairing over levels 1..floor(diam(T)/2).
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C05", "05C69", "05C12"]
+
+sources:
+  - title: "A Unified Center-Rooted Proof of Written on the Wall II Conjecture 356 via Downward Leaf-Distance Monotonicity"
+    authors:
+      - "Ryan Bethencourt"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original Lean 4 formal proof presented and verified in this repository
+      (see paper/conjecture356.tex). Prior-art check performed on 2026-12-12
+      across Google DeepMind formal-conjectures (commit
+      9c07ad104a66d835e6318480010d5c17f940adec, marked research open; note that
+      the Written on the Wall II register checked 9 December 2026 records an
+      unreviewed proof submission dated 4 December 2026), Palomar Registry (0
+      entries), and GitHub PRs on google-deepmind/formal-conjectures (0 PRs);
+      no prior formalization or published proof was found.
+    license: "Apache-2.0"
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 356)"
+    contributors:
+      - name: "Ermelinda DeLaViña"
+        role: "problem-proposer"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "other"
+    note: "Problem statement source (Conjecture 356 of Graffiti.pc / Written on the Wall II)."
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture356.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/WrittenOnTheWallII/GraphConjecture356.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/WrittenOnTheWallII/GraphConjecture356.lean"
+    relationship: "other"
+    note: >-
+      Pinned upstream commit 9c07ad104a66d835e6318480010d5c17f940adec;
+      formalized open statement matching WOWII356.conjecture356 in
+      Challenge.lean word-for-word.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/WrittenOnTheWallII/GraphConjecture356.lean"
+    relationship: "builds-on"
+    note: >-
+      Proves the exact open theorem statement formalized as
+      WrittenOnTheWallII.GraphConjecture356.conjecture356 in
+      google-deepmind/formal-conjectures at commit
+      9c07ad104a66d835e6318480010d5c17f940adec.
+
+status:
+  scope: >-
+    Proves the full, unrestricted statement of Written on the Wall II Conjecture
+    356 for every finite tree T on n > 2 vertices, with zero sorry in the proof
+    development, zero native_decide, no weakened hypotheses, and standard Lean
+    axioms [propext, Classical.choice, Quot.sound] only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Open Recursion Lean (Gen 8) + Lean 4"
+      tool_setup: >-
+        Human-directed Open Recursive Self-Improvement (Open RSI) and Lean 4
+        mathematical discovery pipeline running locally on Apple Silicon (M5 Max):
+        exhaustive empirical invariant discovery across all 5,445 non-isomorphic
+        trees up to n = 14 plus adversarial comb/spider/binary families, Lean
+        4.35.0-rc2 formalization, and local 6-kernel lake comparator --paranoid
+        verification.
+      cost:
+        wall_time: "~15 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Interactive human-AI research workflow directed by Ryan Bethencourt;
+        empirical tree-level monotonicity testing isolated the stronger bound
+        2 * dist_avg(L) <= floor(diam(T)/2) + 1 <= gamma_t(T), unified across
+        even and odd diameters via dual-midpoint rooting and Chebyshev pairing.
+  spend_usd: "not tracked"
+  notes: >-
+    Discovered, verified empirically across 5,445 trees, formalized in Lean 4,
+    and verified across six independent formal kernels with standard axioms only.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions in Challenge.lean and WOWII356/Defs.lean were audited
+    word-for-word against google-deepmind/formal-conjectures at pinned commit
+    9c07ad104a66d835e6318480010d5c17f940adec (VertexDistance.lean,
+    Domination.lean) and Mathlib SimpleGraph.center. Zero sorry, zero
+    native_decide, and #print axioms confirms only [propext, Classical.choice,
+    Quot.sound].
+
+alignment:
+  namespace: "WOWII356"
+  statements:
+    - source: "Written on the Wall II, Conjecture 356"
+      lean: "WOWII356.conjecture356"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact match to WrittenOnTheWallII.GraphConjecture356.conjecture356 in
+        google-deepmind/formal-conjectures (commit
+        9c07ad104a66d835e6318480010d5c17f940adec).
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Ermelinda DeLaViña (Graffiti.pc / Written on the Wall II), and the Open
+  Recursion / Open RSI open-source ecosystem.

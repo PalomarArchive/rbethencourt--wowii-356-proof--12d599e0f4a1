@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Unified Center-Rooted Proof of Written on the Wall II Conjecture 356 via Downward Leaf-Distance Monotonicity}
+\author{Ryan Bethencourt}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~356 of Ermelinda DeLaVi\~na's \emph{Written on the Wall II} (Graffiti.pc): for every finite tree $T$ on $n > 2$ vertices, $|C| \cdot \operatorname{dist}_{\operatorname{avg}}(L) \le \gamma_t(T)$, where $C$ is the center of $T$, $L$ is the set of leaves, $\operatorname{dist}_{\operatorname{avg}}(L)$ is the average distance from non-leaf vertices to $L$, and $\gamma_t(T)$ is the total domination number. In fact, we establish the stronger universal inequality $2 \operatorname{dist}_{\operatorname{avg}}(L) \le \lfloor \operatorname{diam}(T)/2 \rfloor + 1 \le \gamma_t(T)$ together with $|C| \le 2$, and provide a complete machine-checked Lean~4 formalization verified with standard axioms only.
+\end{abstract}
+
+\section{Main Result}
+\begin{theorem}[Written on the Wall II, Conjecture 356]
+Let $T$ be a finite tree on $n > 2$ vertices, let $L = \{v \in V(T) : \deg_T(v) = 1\}$, and let $P = \{v \in V(T) : \operatorname{dist}_T(v, L) > 0\}$. Then
+\[
+|C(T)| \cdot \frac{1}{|P|} \sum_{v \in P} \operatorname{dist}_T(v, L) \;\le\; \gamma_t(T).
+\]
+\end{theorem}
+
+\section{Proof Sketch}
+Let $p = (p_0, p_1, \dots, p_D)$ be a diametral path of length $D = \operatorname{diam}(T) \ge 2$, and set $r = \lfloor D/2 \rfloor$, $m_0 = p_r$, $m_1 = p_{D-r}$.
+
+\begin{lemma}[Diameter--Total Domination]
+$D + 1 \le 2 \gamma_t(T)$, and hence $r + 1 \le \gamma_t(T)$.
+\end{lemma}
+\begin{proof}
+In a tree, any vertex $w \in V(T)$ has at most $2$ neighbors on $p$ (otherwise $w$ lies on $p$ and all its neighbors on $p$ lie at distance $1$ along $p$). On the other hand, every vertex of $p$ has at least one neighbor in any minimum total dominating set $S$. Double counting edges between $p$ and $S$ gives $D + 1 \le 2|S| = 2\gamma_t(T)$.
+\end{proof}
+
+\begin{lemma}[Unified Midpoint Projection and Center Bound]
+Define $\operatorname{depth}(x) = \min(\operatorname{dist}(x, m_0), \operatorname{dist}(x, m_1))$. Then $C(T) \subseteq \{m_0, m_1\}$ (so $|C(T)| \le 2$) and $\operatorname{depth}(x) \le r$ for all $x \in V(T)$.
+\end{lemma}
+
+\begin{lemma}[Downward Leaf-Distance Monotonicity]
+Call $u$ a child of $v$ if $uv \in E(T)$ and $\operatorname{depth}(u) = \operatorname{depth}(v) + 1$. Every vertex has at most one parent (by acyclicity of $T$), and every $v \in P$ has at least one child. Define $f(v)$ recursively on $r - \operatorname{depth}(v)$ by $f(v) = 0$ if $v$ has no children, and $f(v) = 1 + \min_{u \text{ child of } v} f(u)$ otherwise. Then $\operatorname{dist}(v, L) \le f(v) \le r$ for all $v \in P$, and sending each $v \in P$ with $f(v) = k + 1$ ($1 \le k < r$) to an argmin child $u \in P$ with $f(u) = k$ is injective, whence $n_1 \ge n_2 \ge \dots \ge n_r$ for $n_k = |\{v \in P : f(v) = k\}|$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem 1]
+Since $n_1 \ge \dots \ge n_r$, induction on $r$ gives Chebyshev's pairing inequality $2 \sum_{k=1}^r k n_k \le (r+1) \sum_{k=1}^r n_k = (r+1)|P|$. Therefore
+\[
+|C(T)| \sum_{v \in P} \operatorname{dist}(v, L) \le 2 \sum_{v \in P} f(v) = 2 \sum_{k=1}^r k n_k \le (r+1)|P| \le \gamma_t(T)|P|. \qedhere
+\]
+\end{proof}
+\end{document}
