@@ -22,12 +22,17 @@ together with Jordan's bound $|C| \le 2$ via four modular lemmas in [`WOWII356/P
 1. **Diameter–Total Domination (`diam_add_one_le_two_mul_totalDom`):** Along a diametral path $p$ of length $D = \operatorname{diam}(T)$, every vertex of $T$ has at most $2$ neighbors on $p$, while every vertex of $p$ has at least one neighbor in any total dominating set $D_{\min}$. Double counting yields $D + 1 \le 2 \gamma_t(T)$, hence $\lfloor D/2 \rfloor + 1 \le \gamma_t(T)$.
 2. **Diametral Path Projection & Jordan Center (`exists_proj_on_path`, `center_ncard_le_two_and_depth_le`):** Let $r = \lfloor D/2 \rfloor$, $m_0 = p_r$, $m_1 = p_{D-r}$, and $\operatorname{depth}(x) = \min(\operatorname{dist}(x, m_0), \operatorname{dist}(x, m_1))$. Projecting any vertex $x$ onto $p$ proves both $T.\mathrm{center} \subseteq \{m_0, m_1\}$ ($|C| \le 2$) and $\operatorname{depth}(x) \le r$ simultaneously for even and odd diameters.
 3. **Downward Leaf-Distance Monotonicity (`unique_parent_of_depth`, `downDist`):** Defining $\operatorname{downDist}(v)$ recursively on $r - \operatorname{depth}(v)$ as $0$ at leaves and $1 + \min_{u \in \mathrm{children}(v)} \operatorname{downDist}(u)$ at internal vertices gives $\operatorname{dist}(v, L) \le \operatorname{downDist}(v) \le r$ and an injective argmin-child map from level $k+1$ to level $k$, forcing antitone level sizes $|\{v \in P : \operatorname{downDist}(v) = k+1\}| \le |\{v \in P : \operatorname{downDist}(v) = k\}|$.
-4. **Chebyshev Pairing (`chebyshev_antitone_sum`):** Any antitone sequence $n_1 \ge \dots \ge n_r$ satisfies $2 \sum_{k=1}^r k n_k \le (r+1) \sum_{k=1}^r n_k$, yielding $2 \sum_{v \in P} \operatorname{dist}(v, L) \le (r+1)|P| \le \gamma_t(T)|P|$.
+4. **Chebyshev Pairing (`chebyshev_antitone_sum`):** Any antitone sequence $n_1 \ge \dots \ge n_r$ satisfies $2 \sum_{k=1}^r k n_k \le (r + 1) \sum_{k=1}^r n_k$. Combining this with Step 3 ($\operatorname{dist}(v, L) \le \operatorname{downDist}(v)$) and Step 1 ($r + 1 \le \gamma_t(T)$) yields
+   $$2 \sum_{v \in P} \operatorname{dist}(v, L) \le 2 \sum_{v \in P} \operatorname{downDist}(v) \le (r + 1)|P| \le \gamma_t(T)|P|.$$
+   Dividing by $|P| > 0$ and applying $|C| \le 2$ from Step 2 gives $|C| \cdot \operatorname{dist}_{\operatorname{avg}}(L) \le 2 \cdot \operatorname{dist}_{\operatorname{avg}}(L) \le \gamma_t(T)$.
 
 ## Verification
+
+Checked locally with `lake build`, `#print axioms`, and `scripts/verify-comparator.sh` (Comparator running Lean 4 kernel, `con-ron`, and `NanoDa` as configured in `comparator.json`):
 
 ```bash
 lake build
 lake env lean --stdin <<< 'import Solution
 #print axioms WOWII356.conjecture356'
+./scripts/verify-comparator.sh
 ```

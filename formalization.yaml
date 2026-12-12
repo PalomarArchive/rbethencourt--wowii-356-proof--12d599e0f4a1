@@ -30,17 +30,20 @@ sources:
   - title: "A Unified Center-Rooted Proof of Written on the Wall II Conjecture 356 via Downward Leaf-Distance Monotonicity"
     authors:
       - "Ryan Bethencourt"
-    type: "original-proof"
-    relationship: "other"
+    type: "independent-proof"
+    relationship: "independently-proves"
     note: >-
-      Original Lean 4 formal proof presented and verified in this repository
-      (see paper/conjecture356.tex). Prior-art check performed on 2026-12-12
-      across Google DeepMind formal-conjectures (commit
-      9c07ad104a66d835e6318480010d5c17f940adec, marked research open; note that
-      the Written on the Wall II register checked 9 December 2026 records an
-      unreviewed proof submission dated 4 December 2026), Palomar Registry (0
-      entries), and GitHub PRs on google-deepmind/formal-conjectures (0 PRs);
-      no prior formalization or published proof was found.
+      Independent Lean 4 proof and accompanying note (paper/conjecture356.tex)
+      developed and verified in this repository. Priority is unknown on the
+      available evidence: the Written on the Wall II register (checked 9
+      December 2026) records an earlier unreviewed proof submission dated 4
+      December 2026 whose content and verification status remain unresolved.
+      Our search on 2026-12-12 was limited to Google DeepMind
+      formal-conjectures (commit 9c07ad104a66d835e6318480010d5c17f940adec,
+      marked research open, 0 open PRs) and the Palomar Registry (0 entries),
+      where no prior formalization or published proof was found; this narrower
+      venue check does not establish priority over the unreviewed 4 December
+      2026 submission.
     license: "Apache-2.0"
   - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 356)"
     contributors:
@@ -94,8 +97,9 @@ automation:
         mathematical discovery pipeline running locally on Apple Silicon (M5 Max):
         exhaustive empirical invariant discovery across all 5,445 non-isomorphic
         trees up to n = 14 plus adversarial comb/spider/binary families, Lean
-        4.35.0-rc2 formalization, and local 6-kernel lake comparator --paranoid
-        verification.
+        4.35.0-rc2 formalization, and Comparator verification (Lean 4 kernel,
+        con-ron, and NanoDa as configured in comparator.json and
+        scripts/verify-comparator.sh).
       cost:
         wall_time: "~15 minutes"
         spend_usd: "not tracked"
@@ -108,7 +112,8 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     Discovered, verified empirically across 5,445 trees, formalized in Lean 4,
-    and verified across six independent formal kernels with standard axioms only.
+    and checked via lake build and Comparator (Lean 4 kernel, con-ron, and
+    NanoDa as configured in comparator.json) with standard axioms only.
 
 fidelity:
   divergences: "none known"
